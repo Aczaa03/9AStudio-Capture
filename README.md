@@ -14,6 +14,7 @@ A professional desktop screen recorder, screenshot studio, image annotation edit
 **100% Offline & Local-First** — all video, audio, and image processing stays on your machine with zero cloud uploads and zero telemetry.
 
 [![Download Release](https://img.shields.io/badge/Download-v1.0.0%20Windows%20x64-8B5CF6?style=for-the-badge)](https://github.com/Aczaa03/9AStudio-Capture/releases/tag/v1.0.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
 
 ---
 
@@ -279,3 +280,9 @@ Tested on Windows 11 (x64) at `2560×1080`:
 Local storage paths:
 - Configuration & library database: `%APPDATA%\9astudio-capture\` (`settings.json`, `library.sqlite`, `thumbnails/`)
 - Media output folder: `Videos\9AStudio Capture` (configurable in **Settings → Storage**)
+
+---
+
+## 11. License
+
+Licensed under the [MIT License](LICENSE). Third-party components such as FFmpeg (`ffmpeg-static`) remain under their respective licenses (see [build/license.txt](build/license.txt)).

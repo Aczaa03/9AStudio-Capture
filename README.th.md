@@ -11,6 +11,7 @@
 **Capture Everything. Create Anything.**
 
 [![Download Release](https://img.shields.io/badge/Download-v1.0.0%20Windows%20x64-8B5CF6?style=for-the-badge)](https://github.com/Aczaa03/9AStudio-Capture/releases/tag/v1.0.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
 
 โปรแกรมบันทึกหน้าจอ จับภาพหน้าจอ แก้ไขภาพ และสร้างวิดีโอสอนการใช้งานระดับมืออาชีพสำหรับ **Windows 10 / 11 (x64)**  
 ทำงานแบบ **Offline 100%** ประมวลผลภายในเครื่องทั้งหมด ไม่อัปโหลดข้อมูลขึ้นคลาวด์ และไม่มี Telemetry
@@ -281,3 +282,9 @@ npm run dist:portable       # สร้างเฉพาะ Portable .exe
 ตำแหน่งเก็บข้อมูลภายในเครื่อง:
 - การตั้งค่าและฐานข้อมูล: `%APPDATA%\9astudio-capture\` (`settings.json`, `library.sqlite`, `thumbnails/`)
 - ไฟล์วิดีโอและภาพหน้าจอ: `Videos\9AStudio Capture` (เปลี่ยนได้ใน **ตั้งค่า → พื้นที่จัดเก็บ**)
+
+---
+
+## 11. สัญญาอนุญาต (License)
+
+เผยแพร่ภายใต้สัญญาอนุญาต **[MIT License](LICENSE)** ส่วนไลบรารี Third-party เช่น FFmpeg (`ffmpeg-static`) อยู่ภายใต้สัญญาอนุญาตของแต่ละโปรเจกต์ (ดูรายละเอียดใน [build/license.txt](build/license.txt))

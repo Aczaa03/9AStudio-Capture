@@ -1,6 +1,12 @@
+<p align="center">
+  <img src="assets/banner.png" alt="9AStudio Capture — Capture Everything. Create Anything." width="100%" />
+</p>
+
 # 9AStudio Capture
 
 **Capture Everything. Create Anything.**
+
+[![Download Release](https://img.shields.io/badge/Download-v1.0.0%20Windows%20x64-8B5CF6?style=for-the-badge)](https://github.com/Aczaa03/9AStudio-Capture/releases/tag/v1.0.0)
 
 โปรแกรมบันทึกหน้าจอ จับภาพหน้าจอ แก้ไขภาพ และสร้างวิดีโอสอนการใช้งานระดับมืออาชีพสำหรับ **Windows 10 / 11 (x64)**  
 ทำงานแบบ **Offline 100%** ประมวลผลภายในเครื่องทั้งหมด ไม่อัปโหลดข้อมูลขึ้นคลาวด์ และไม่มี Telemetry

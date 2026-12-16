@@ -1,0 +1,21 @@
+9AStudio Capture
+Copyright (c) 2026 9AStudio. All rights reserved.
+
+ซอฟต์แวร์นี้ให้ใช้งานตามสัญญาอนุญาตของผู้จัดจำหน่าย
+Software distributed under the publisher's license terms.
+
+การใช้งาน:
+- โปรแกรมนี้ประมวลผลภาพและวิดีโอภายในเครื่องของคุณเท่านั้น
+- ไม่มีการอัปโหลดเนื้อหาขึ้นคลาวด์ ไม่มี telemetry
+- ผู้ใช้เป็นผู้รับผิดชอบเนื้อหาที่บันทึกและสิทธิ์ในการเผยแพร่
+
+This software processes all media locally on your machine.
+No content is uploaded to any cloud service and no telemetry is collected.
+You are responsible for the content you record and your rights to distribute it.
+
+Third-party components:
+- Electron (MIT)
+- React (MIT)
+- FFmpeg (GPL/LGPL, see ffmpeg.org)
+- uiohook-napi (MIT)
+- sql.js (MIT)

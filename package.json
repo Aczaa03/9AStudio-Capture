@@ -1,0 +1,62 @@
+{
+  "name": "9astudio-capture",
+  "productName": "9AStudio Capture",
+  "version": "1.0.0",
+  "description": "Professional Screen Recorder & Screenshot Studio",
+  "author": {
+    "name": "9AStudio",
+    "email": "support@9astudio.local"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "dist/main/index.js",
+  "scripts": {
+    "icon": "node scripts/make-icon.mjs",
+    "build:main": "node scripts/build-main.mjs",
+    "build:renderer": "vite build && node scripts/fix-html.mjs",
+    "build": "npm run icon && npm run build:main && npm run build:renderer",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "npm run build && electron .",
+    "test:smoke": "electron scripts/smoke-test.cjs",
+    "test:record": "electron scripts/record-test.cjs",
+    "test:integration": "electron scripts/integration-test.cjs",
+    "test:screenshot": "electron scripts/screenshot-test.cjs",
+    "test:features": "electron scripts/features-test.cjs",
+    "dist": "npm run build && electron-builder --win --x64 --config electron-builder.json",
+    "dist:portable": "npm run build && electron-builder --win portable --x64 --config electron-builder.json",
+    "dist:dir": "npm run build && electron-builder --win --x64 --dir --config electron-builder.json"
+  },
+  "dependencies": {
+    "ffmpeg-static": "5.3.0",
+    "sql.js": "1.17.0",
+    "uiohook-napi": "1.5.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/sql.js": "1.4.9",
+    "@vitejs/plugin-react": "6.3.1",
+    "clsx": "2.1.1",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "lucide-react": "1.91.0",
+    "mp4-muxer": "5.2.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "webm-muxer": "5.1.4",
+    "ws": "^8.23.2",
+    "zustand": "5.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "ffmpeg-static@5.3.0": true,
+    "uiohook-napi@1.5.5": true,
+    "electron-winstaller@5.4.0": true
+  }
+}

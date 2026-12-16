@@ -1,0 +1,56 @@
+{
+  "appId": "com.9astudio.capture",
+  "productName": "9AStudio Capture",
+  "copyright": "Copyright © 2026 9AStudio",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "package.json",
+    "!**/*.map"
+  ],
+  "extraResources": [
+    {
+      "from": "node_modules/ffmpeg-static/ffmpeg.exe",
+      "to": "ffmpeg.exe"
+    }
+  ],
+  "asar": true,
+  "asarUnpack": [
+    "node_modules/uiohook-napi/**",
+    "node_modules/ffmpeg-static/**"
+  ],
+  "npmRebuild": false,
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "requestedExecutionLevel": "asInvoker",
+    "icon": "build/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "9AStudio Capture",
+    "deleteAppDataOnUninstall": false,
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "license": "build/license.txt"
+  },
+  "portable": {
+    "artifactName": "${productName}-${version}-portable.${ext}"
+  }
+}

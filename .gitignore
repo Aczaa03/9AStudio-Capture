@@ -1,0 +1,16 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+release/
+smoke-out/
+.perch/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp

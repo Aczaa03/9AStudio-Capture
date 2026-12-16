@@ -2,123 +2,125 @@
   <img src="assets/banner.png" alt="9AStudio Capture — Capture Everything. Create Anything." width="100%" />
 </p>
 
+<p align="center">
+  <strong>English</strong> · <a href="README.th.md">ภาษาไทย</a>
+</p>
+
 # 9AStudio Capture
 
 **Capture Everything. Create Anything.**
 
+A professional desktop screen recorder, screenshot studio, image annotation editor, and tutorial video creator for **Windows 10 / 11 (x64)**.  
+**100% Offline & Local-First** — all video, audio, and image processing stays on your machine with zero cloud uploads and zero telemetry.
+
 [![Download Release](https://img.shields.io/badge/Download-v1.0.0%20Windows%20x64-8B5CF6?style=for-the-badge)](https://github.com/Aczaa03/9AStudio-Capture/releases/tag/v1.0.0)
 
-โปรแกรมบันทึกหน้าจอ จับภาพหน้าจอ แก้ไขภาพ และสร้างวิดีโอสอนการใช้งานระดับมืออาชีพสำหรับ **Windows 10 / 11 (x64)**  
-ทำงานแบบ **Offline 100%** ประมวลผลภายในเครื่องทั้งหมด ไม่อัปโหลดข้อมูลขึ้นคลาวด์ และไม่มี Telemetry
+---
+
+## Table of Contents
+
+1. [Overview & Highlights](#1-overview--highlights)
+2. [Features](#2-features)
+3. [Architecture](#3-architecture)
+4. [Tech Stack](#4-tech-stack)
+5. [Installation & Quick Start](#5-installation--quick-start)
+6. [Default Global Hotkeys](#6-default-global-hotkeys)
+7. [Project Structure](#7-project-structure)
+8. [Development & Build Commands](#8-development--build-commands)
+9. [Verified Test Results](#9-verified-test-results)
+10. [Privacy & Local Storage](#10-privacy--local-storage)
 
 ---
 
-## สารบัญ
+## 1. Overview & Highlights
 
-1. [ภาพรวมและจุดเด่นของโปรแกรม](#1-ภาพรวมและจุดเด่นของโปรแกรม)
-2. [ฟังก์ชันการทำงานทั้งหมด](#2-ฟังก์ชันการทำงานทั้งหมด)
-3. [สถาปัตยกรรมระบบ (Architecture)](#3-สถาปัตยกรรมระบบ-architecture)
-4. [เทคโนโลยีที่ใช้ (Tech Stack)](#4-เทคโนโลยีที่ใช้-tech-stack)
-5. [การติดตั้งและการใช้งาน](#5-การติดตั้งและการใช้งาน)
-6. [คีย์ลัดเริ่มต้น (Global Hotkeys)](#6-คีย์ลัดเริ่มต้น-global-hotkeys)
-7. [โครงสร้างโปรเจกต์](#7-โครงสร้างโปรเจกต์)
-8. [คำสั่งสำหรับนักพัฒนาและการ Build](#8-คำสั่งสำหรับนักพัฒนาและการ-build)
-9. [ผลการทดสอบจริง](#9-ผลการทดสอบจริง)
-10. [ความเป็นส่วนตัวและข้อมูลในเครื่อง](#10-ความเป็นส่วนตัวและข้อมูลในเครื่อง)
+**9AStudio Capture** combines screen recording, screenshot capture, built-in image editing, and a unified Tutorial Recording Mode in a clean, deep-black desktop studio:
+
+- **Ready in a few clicks**: Quick Capture, Quick Screenshot, and Tutorial Presets directly on the Dashboard.
+- **True Video Compositing**: Webcam overlay, cursor highlight, and click bursts are composited directly into the recorded video frames without altering your desktop cursor.
+- **Hardware-Verified Encoding**: Probes `NVIDIA NVENC`, `Intel QSV`, `AMD AMF`, and `Software (x264/x265)` with real 1-frame encodes so only working encoders are shown.
+- **Crash-Safe File Handling**: Uses an ordered positional `FileSink` and an 8-second stall watchdog to recover partial recordings on unexpected crashes.
 
 ---
 
-## 1. ภาพรวมและจุดเด่นของโปรแกรม
+## 2. Features
 
-**9AStudio Capture** ออกแบบมาเพื่อตอบโจทย์ทั้งการบันทึกวิดีโอหน้าจอ การจับภาพและตกแต่งภาพทันที รวมถึงการทำวิดีโอสอนการใช้งาน (Tutorial Mode) โดยรวมเครื่องมือที่จำเป็นไว้ในหน้าจอเดียว:
+### 2.1 Main Dashboard
+- **Quick Capture**: One-click entry to **Full Screen**, **Selected Area**, or **Application Window** recording, plus an instant **Start Recording** button.
+- **Quick Screenshot**: Instant access to Full Screen, Selected Area, and Window screenshots.
+- **Quick Tutorial**: Jump directly into Tutorial Mode or apply built-in/custom presets.
+- **Recent Files & Storage Status**: Live recent captures list with thumbnails, duration, file size, and free disk space indicator.
 
-- **พร้อมใช้งานในไม่กี่คลิก**: มีหน้า Dashboard พร้อม Quick Capture, Quick Screenshot และ Tutorial Presets
-- **Composite จริงลงในวิดีโอ**: เว็บแคม, ไฮไลต์เมาส์ และเอฟเฟกต์คลิก ถูกผสานลงในเฟรมวิดีโอจริงโดยไม่รบกวนเคอร์เซอร์บนเดสก์ท็อป
-- **ประหยัดทรัพยากร & ตรวจสอบ Hardware Encoder จริง**: ทดสอบเข้ารหัสจริงกับ `NVIDIA NVENC`, `Intel QSV`, `AMD AMF` และ `Software (x264/x265)` แสดงเฉพาะตัวที่ใช้งานได้จริงบนเครื่อง
-- **ป้องกันไฟล์เสียหาย**: มี FileSink และ Watchdog กู้คืนไฟล์บางส่วนอัตโนมัติหากเกิดข้อผิดพลาดระหว่างบันทึก
+### 2.2 Screen Recording
+Supports 3 capture modes:
+1. **Full Screen** — Multi-monitor detection with DPI scaling support, resolution presets (`Original`, `4K`, `1440p`, `1080p`, `720p`), and FPS (`15`, `24`, `30`, `60`).
+2. **Selected Area** — Per-display interactive selection overlay:
+   - Automatically hides the main window while selecting an area and restores it immediately after confirming or cancelling (`Esc`).
+   - Drag to create, move, and resize with corner handles and live physical pixel dimensions.
+   - Built-in **Aspect Ratio Presets** (`Free`, `16:9`, `4:3`, `1:1`, `9:16`) plus `Enter` / `Esc` controls.
+   - Displays a **click-through outer recording border** around the selected region during capture (turns dashed amber when paused and stays outside the captured pixels).
+3. **Application Window** — Enumerates open windows with live thumbnails and app icons; records at the window's true aspect ratio (no forced 16:9 squishing).
 
----
+**Recording Start Behavior:**
+- Automatically minimizes the main window to the taskbar when recording starts.
+- Shows a large **floating on-screen countdown (`3 → 2 → 1`)** over the desktop before capture begins (cancellable mid-countdown).
 
-## 2. ฟังก์ชันการทำงานทั้งหมด
+### 2.3 Floating Control Bar
+- Always-on-top, draggable, compact frameless bar protected from capture via `setContentProtection(true)`.
+- Displays recording status dot, **live elapsed timer** (pause-aware), FPS, dropped frames, and real-time audio meters (Mic + System).
+- Controls: **Pause / Resume**, **Stop**, **Transparent Mode**, **Compact Mode**, and **Hide Controls** (keeps recording running; can be shown again from the TitleBar, Recording page, or System Tray).
 
-### 2.1 หน้าหลัก (Dashboard)
-- **Quick Capture**: เริ่มตั้งค่าบันทึกได้ทันที 3 รูปแบบ (Full Screen, Selected Area, Application Window) พร้อมปุ่ม **เริ่มบันทึกทันที**
-- **Quick Screenshot**: ทางลัดจับภาพหน้าจอทั้ง 3 โหมด พร้อมคัดลอกลงคลิปบอร์ดและบันทึกอัตโนมัติ
-- **Quick Tutorial**: ปุ่มลัดเข้าสู่โหมดสอนงานและโหลด Preset ยอดนิยมทันที
-- **Recent Files**: แสดงไฟล์วิดีโอและภาพล่าสุดพร้อม Thumbnail, ความยาว และขนาดไฟล์
-- **Storage Status**: แสดงพื้นที่ว่างคงเหลือบนดิสก์และโฟลเดอร์ปลายทางแบบเรียลไทม์
+### 2.4 Screenshot System
+- Capture **Full Screen**, **Selected Area** (pixel-accurate DPI crop), or **Application Window**.
+- Supports **PNG**, **JPG**, and **WebP** (real RIFF WebP encoding via FFmpeg `libwebp`).
+- Supports **Countdown** (`0 / 3 / 5 / 10s`), **Auto Save**, **Copy to Clipboard**, and **Save As**.
+- Instant preview after capture with **Edit**, **Copy**, **Save As**, and **Capture Again** buttons.
 
-### 2.2 การบันทึกวิดีโอหน้าจอ (Screen Recording)
-รองรับ 3 โหมดหลัก:
-1. **Full Screen** — ตรวจจับหน้าจอทั้งหมดบนเครื่อง รองรับ Multi-Monitor และ DPI Scaling เลือกความละเอียด (`Original`, `4K`, `1440p`, `1080p`, `720p`) และ FPS (`15`, `24`, `30`, `60`)
-2. **Selected Area** — ระบบ Overlay เลือกพื้นที่:
-   - ซ่อนหน้าต่างโปรแกรมหลักอัตโนมัติขณะลากเลือกพื้นที่ และคืนหน้าต่างกลับมาเมื่อเลือกเสร็จ
-   - ลากสร้างกรอบ, ย้ายตำแหน่ง, ปรับขนาดจากมุมทั้ง 4 ด้าน พร้อมแสดงขนาดเป็น Pixel จริง
-   - มีแถบ **Aspect Ratio Presets** (`Free`, `16:9`, `4:3`, `1:1`, `9:16`) ยืนยันด้วย `Enter` / ยกเลิกด้วย `Esc`
-   - ระหว่างบันทึกจะแสดง **กรอบพื้นที่แบบทะลุเมาส์ (Click-through Border)** รอบนอกพื้นที่ที่กำลังบันทึก (เปลี่ยนเป็นสีส้มเมื่อ Pause และไม่ติดเข้าไปในวิดีโอ)
-3. **Application Window** — ตรวจจับหน้าต่างโปรแกรมที่เปิดอยู่ พร้อมแสดง Icon และ Preview จริง บันทึกเฉพาะหน้าต่างนั้นตามสัดส่วนความละเอียดจริงของหน้าต่าง (ไม่บีบเข้ากรอบ 16:9)
+### 2.5 Built-in Screenshot Editor
+Scene-graph image annotation editor (always preserves the original image until you explicitly save a new copy or choose Save As):
+- **12 Tools**:
+  1. `Select / Move` — Select and reposition annotations
+  2. `Crop` — Crop image and shift existing annotations
+  3. `Resize` — Resize canvas with aspect-ratio lock and proportional annotation scaling
+  4. `Arrow` — Directional arrow
+  5. `Line` — Straight line
+  6. `Rectangle` — Box outline
+  7. `Circle / Ellipse` — Circular/elliptical outline
+  8. `Text` — Multi-line text with selectable font family and font size
+  9. `Highlighter` — Semi-transparent marker stroke
+  10. `Blur` — Clipped real-pixel Gaussian blur (not a fake overlay)
+  11. `Pixelate` — Real downscale/upscale mosaic pixelation
+  12. `Color Picker` + `Undo / Redo` (full history snapshots including Crop, Resize, Move, and Delete)
+- Adjust stroke width, opacity, zoom (`10%–400%` + Fit to Screen), export format (`PNG / JPG / WEBP`), Copy, and Save As.
 
-**พฤติกรรมขณะเริ่มบันทึก:**
-- ยุบหน้าต่างโปรแกรมหลักลง Taskbar อัตโนมัติเมื่อเริ่มบันทึก
-- แสดง **ตัวเลขนับถอยหลังลอยตัวขนาดใหญ่ (`3 → 2 → 1`)** บนหน้าจอก่อนเริ่มจับภาพจริง (ยกเลิกได้ทันที)
+### 2.6 Mouse Highlight & Click Effects
+- OS-level global mouse tracking via `uiohook-napi` (works across all applications).
+- **Cursor Visibility**: Show Cursor, Hide Cursor, or **Highlight Cursor** (customizable halo size, color, and opacity).
+- **Click Effects**: Independent **Ripple**, **Pulse**, or **Flash** animations with custom color, size, and duration for **Left Click**, **Right Click**, and **Double Click**.
 
-### 2.3 แถบควบคุมลอย (Floating Control Bar)
-- ลอยอยู่เหนือหน้าต่างอื่นตลอดเวลา (`Always on Top`), ลากย้ายตำแหน่งได้อิสระ และมี `setContentProtection(true)` กันติดเข้าไปในวิดีโอ
-- แสดงไฟสถานะบันทึก/Pause, **ตัวจับเวลาแบบเรียลไทม์**, FPS, Dropped Frames และ Audio Level Meter (Mic + System)
-- ปุ่มควบคุม: **Pause / Resume**, **Stop**, **โหมดโปร่งใส (Transparent Mode)**, **โหมดกะทัดรัด (Compact Mode)** และ **ซ่อนแถบควบคุม (Hide Controls)** โดยการบันทึกยังทำงานต่อเนื่อง (เรียกกลับมาแสดงได้จาก TitleBar, หน้าบันทึก หรือ System Tray)
+### 2.7 Tutorial Recording Mode
+Unified single-page studio combining screen source, audio mixer, webcam overlay, and mouse effects:
+- **5 Built-in Presets**: `Software Tutorial`, `Gaming Tutorial`, `Presentation`, `Webcam Commentary`, `Screen Only`.
+- **Custom Presets**: Save and manage your own configurations.
 
-### 2.4 ระบบจับภาพหน้าจอ (Screenshot System)
-- รองรับ **Full Screen**, **Selected Area** (ครอปแม่นยำระดับ Pixel) และ **Application Window**
-- บันทึกได้ทั้ง **PNG**, **JPG** และ **WebP** (เข้ารหัส WebP จริงผ่าน FFmpeg `libwebp`)
-- รองรับ **Countdown** (`0 / 3 / 5 / 10` วินาที), **Auto Save**, **Copy to Clipboard** และ **Save As**
-- แสดงภาพตัวอย่างทันทีหลังจับภาพ พร้อมปุ่ม **แก้ไข (Edit)**, **คัดลอก**, **บันทึกเป็น** และ **จับใหม่**
+### 2.8 Audio Engine & Webcam System
+- **System Audio**: Real Windows WASAPI Loopback capture via `setDisplayMediaRequestHandler` + `getDisplayMedia`.
+- **Microphone**: Device selection, live Gain (`0–200%`), live Mute/Unmute during recording, Mic Test with level meter, and optional **Noise Gate** with adjustable threshold.
+- **Audio Modes**: `System Only`, `Microphone Only`, `Both`, `No Audio`.
+- **Webcam Overlay**: Multi-camera detection, live preview, mirror toggle, Circle or Rounded Rectangle shape, **Resolution (`480p / 720p / 1080p`)** & **FPS (`15 / 24 / 30 / 60`)** selection, scale/opacity sliders, 4 corner presets, and **Custom Position** (interactive 16:9 drag pad).
 
-### 2.5 โปรแกรมแก้ไขภาพ (Screenshot Editor)
-Image Annotation Editor ในตัวแบบ Scene Graph (รักษาภาพต้นฉบับไว้เสมอจนกว่าจะสั่งบันทึกไฟล์ใหม่/Save As):
-- **เครื่องมือครบ 12 รายการ**:
-  1. `Select / Move` (เลือกและลากย้ายวัตถุ)
-  2. `Crop` (ครอปภาพพร้อมปรับพิกัดวัตถุตาม)
-  3. `Resize` (ปรับขนาดภาพพร้อมตัวเลือกล็อกสัดส่วนและสเกลวัตถุตามอัตโนมัติ)
-  4. `Arrow` (ลูกศร)
-  5. `Line` (เส้นตรง)
-  6. `Rectangle` (สี่เหลี่ยม)
-  7. `Circle / Ellipse` (วงกลม/วงรี)
-  8. `Text` (ข้อความ — เลือก Font และขนาดตัวอักษรได้)
-  9. `Highlighter` (ปากกาเน้นข้อความ)
-  10. `Blur` (เบลอภาพจริงในระดับพิกเซลแบบมี Clipping ไม่ใช่แค่ Overlay)
-  11. `Pixelate` (ทำโมเสกพิกเซลจริงจากภาพต้นฉบับ)
-  12. `Color Picker` + `Undo / Redo` (History Snapshot ครบทุกคำสั่ง รวมถึง Crop, Resize และ Delete)
-- ปรับสี, ความหนาเส้น, ความทึบ (Opacity), Zoom (`10%–400%` + Fit to Screen), เลือกฟอร์แมตส่งออก (`PNG / JPG / WEBP`), คัดลอกลงคลิปบอร์ด และบันทึกเป็น (Save As)
+### 2.9 Video Encoding
+- Formats: **MP4** (H.264 + AAC), **MKV** (FFmpeg `-c copy` remux or transcode), and **WebM**.
+- Quality presets (`Low`, `Medium`, `High`, `Ultra`) + advanced **Bitrate Override** and **Keyframe Interval**.
+- Hardware & software encoders: `h264_nvenc`, `hevc_nvenc`, `av1_nvenc`, `h264_qsv`, `hevc_qsv`, `av1_qsv`, `h264_amf`, `hevc_amf`, `av1_amf`, `libx264`, `libx265`, `libaom-av1`.
 
-### 2.6 เอฟเฟกต์เมาส์ (Mouse Highlight & Click Effects)
-- จับตำแหน่งและเหตุการณ์คลิกเมาส์ระดับ OS ด้วย `uiohook-napi` ทำงานได้แม้ใช้งานอยู่บนโปรแกรมอื่น
-- **Cursor Visibility**: แสดงเคอร์เซอร์, ซ่อนเคอร์เซอร์ หรือ **ไฮไลต์เคอร์เซอร์** (วงกลมเรืองแสง ปรับขนาด/สี/Opacity ได้)
-- **Click Effects**: แยกปรับสี ขนาด ระยะเวลา และสไตล์ (**Ripple**, **Pulse**, **Flash**) สำหรับ **Left Click**, **Right Click** และ **Double Click**
-
-### 2.7 โหมดสอนงาน (Tutorial Mode)
-รวมทุกแหล่งบันทึกและเอฟเฟกต์ไว้ในหน้าเดียว:
-- เลือกแหล่งภาพ, Audio Mixer, Webcam Overlay และ Mouse Effects พร้อมกัน
-- **5 Built-in Presets**: `Software Tutorial`, `Gaming Tutorial`, `Presentation`, `Webcam Commentary`, `Screen Only`
-- **Custom Presets**: บันทึกการตั้งค่าของตัวเองเก็บไว้ใช้งานซ้ำหรือลบได้
-
-### 2.8 ระบบเสียงและเว็บแคม (Audio Engine & Webcam System)
-- **System Audio**: จับเสียงระบบจริงผ่าน WASAPI Loopback (`setDisplayMediaRequestHandler` + `getDisplayMedia`)
-- **Microphone**: เลือกอุปกรณ์, ปรับ Gain (`0–200%`) และ Mute/Unmute แบบเรียลไทม์ระหว่างอัด, ปุ่มทดสอบไมค์พร้อม Level Meter และ **Noise Gate** ตัดเสียงรบกวนเบาๆ อัตโนมัติ
-- **Audio Modes**: `System Only`, `Microphone Only`, `Both`, `No Audio`
-- **Webcam Overlay**: ตรวจจับกล้องหลายตัว, Live Preview, Mirror, ทรงวงกลม/สี่เหลี่ยมมน, เลือกความละเอียด (`480p / 720p / 1080p`) และ FPS (`15 / 24 / 30 / 60`), ปรับขนาด/Opacity และเลือกตำแหน่งได้ทั้ง 4 มุม หรือลากวาง **ตำแหน่งกำหนดเอง (Custom Position)** บนกรอบ 16:9 (กล้องหลุดระหว่างอัดไม่ทำให้การบันทึกหยุด)
-
-### 2.9 การเข้ารหัสวิดีโอ (Video Encoding)
-- รูปแบบไฟล์: **MP4** (H.264 + AAC), **MKV** (Remux `-c copy` หรือ Transcode ด้วย FFmpeg) และ **WebM**
-- คุณภาพ: `Low`, `Medium`, `High`, `Ultra` + ตั้งค่าขั้นสูง **Bitrate Override** และ **Keyframe Interval**
-- ตรวจจับ Encoder ที่ใช้ได้จริงด้วย 1-frame encode probe: `h264_nvenc`, `hevc_nvenc`, `av1_nvenc`, `h264_qsv`, `hevc_qsv`, `av1_qsv`, `h264_amf`, `hevc_amf`, `av1_amf`, `libx264`, `libx265`, `libaom-av1`
-
-### 2.10 คลังไฟล์และการตั้งค่า (Recording Library & Settings)
-- **Recording Library**: จัดเก็บ index ด้วย SQLite (`sql.js`) สร้าง Thumbnail อัตโนมัติ, ค้นหา, เรียงลำดับ, แยกดูเฉพาะวิดีโอ/ภาพ, Preview Player ในตัว, แก้ไขภาพจากคลังด้วย Editor, เปลี่ยนชื่อไฟล์จริงบนดิสก์, ส่งออก (Export), คัดลอกพาธ, เปิดโฟลเดอร์ และลบไฟล์
-- **Settings**: ภาษา (`ไทย / English`), เปิดพร้อม Windows, ย่อลง System Tray, แจ้งเตือน, โฟลเดอร์บันทึก, Template ชื่อไฟล์, Minimum Free Space Guard, **Auto Cleanup (Opt-in, ปิดเป็นค่าเริ่มต้น)**, ธีม (`Deep Black / Dark`), Accent Color, Animation toggle และตั้งค่า Hotkeys ได้เอง
+### 2.10 Recording Library & Settings
+- **Recording Library**: Backed by SQLite (`sql.js`), automatic video/image thumbnails, search, sort, media-type filters, built-in video/image preview player, **Edit Image** in editor, rename on disk, **Export**, copy path, open containing folder, and delete.
+- **Settings**: UI Language (`Thai / English`), Start with Windows, Minimize to Tray, Notifications, Output Directory, Filename Templates, Minimum Disk Space Guard, **Auto Cleanup (opt-in, off by default)**, Theme (`Deep Black / Dark`), Accent Color, Animation toggle, and customizable Global Hotkeys.
 
 ---
 
-## 3. สถาปัตยกรรมระบบ (Architecture)
+## 3. Architecture
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
@@ -144,9 +146,9 @@ Image Annotation Editor ในตัวแบบ Scene Graph (รักษาภ
 
 ---
 
-## 4. เทคโนโลยีที่ใช้ (Tech Stack)
+## 4. Tech Stack
 
-| ชั้นงาน | เทคโนโลยี |
+| Layer | Technology |
 |---|---|
 | Desktop Shell | Electron 45 (x64) |
 | Frontend UI | React 19, TypeScript, Tailwind CSS v4, Lucide Icons |
@@ -159,36 +161,36 @@ Image Annotation Editor ในตัวแบบ Scene Graph (รักษาภ
 
 ---
 
-## 5. การติดตั้งและการใช้งาน
+## 5. Installation & Quick Start
 
-### สำหรับผู้ใช้ทั่วไป
-ดาวน์โหลดหรือรันไฟล์จากขั้นตอน Build ในโฟลเดอร์ `release/`:
-- `9AStudio Capture-1.0.0-x64.exe` — ตัวติดตั้ง Windows (NSIS) เลือกโฟลเดอร์ติดตั้งได้และสร้าง Shortcut อัตโนมัติ
-- `9AStudio Capture-1.0.0-portable.exe` — เวอร์ชันพกพา ดับเบิลคลิกใช้งานได้ทันทีไม่ต้องติดตั้ง
+### End Users (Windows 10 / 11 x64)
+Download from [GitHub Releases](https://github.com/Aczaa03/9AStudio-Capture/releases):
+- `9AStudio.Capture-1.0.0-x64.exe` — Windows NSIS Installer (creates shortcuts & allows custom install directory)
+- `9AStudio.Capture-1.0.0-portable.exe` — Portable executable (double-click to run, no installation required)
 
-### ขั้นตอนใช้งานด่วน
-1. เปิดโปรแกรม **9AStudio Capture**
-2. เลือกโหมดที่ต้องการจากหน้าหลัก (`Full Screen`, `Selected Area`, `Application Window`) หรือกด **เริ่มบันทึกทันที**
-3. หน้าต่างโปรแกรมจะยุบลงและนับถอยหลังบนหน้าจอ จากนั้นแถบควบคุมลอยจะปรากฏขึ้น
-4. กด **Stop** (หรือ `Ctrl+Shift+S`) เพื่อสิ้นสุดการบันทึก ไฟล์จะถูกบันทึกใน `Videos\9AStudio Capture` และแสดงในเมนู **ไฟล์ของฉัน** ทันที
+### Quick Start
+1. Launch **9AStudio Capture**.
+2. Choose **Full Screen**, **Selected Area**, or **Application Window** (or click **Start Recording** on Home).
+3. The app window minimizes automatically, displays the on-screen countdown, and brings up the Floating Control Bar.
+4. Click **Stop** (or press `Ctrl+Shift+S`). Your file is saved to `Videos\9AStudio Capture` and indexed in **Recordings**.
 
 ---
 
-## 6. คีย์ลัดเริ่มต้น (Global Hotkeys)
+## 6. Default Global Hotkeys
 
-| การทำงาน | คีย์ลัดเริ่มต้น |
+| Action | Default Shortcut |
 |---|---|
-| เริ่มบันทึกหน้าจอ | `Ctrl + Shift + R` |
-| หยุดชั่วคราว / บันทึกต่อ | `Ctrl + Shift + P` |
-| หยุดบันทึก | `Ctrl + Shift + S` |
-| จับภาพหน้าจอเต็มจอ | `Ctrl + Shift + 4` |
-| จับภาพแบบเลือกพื้นที่ | `Ctrl + Shift + 5` |
+| Start Recording | `Ctrl + Shift + R` |
+| Pause / Resume | `Ctrl + Shift + P` |
+| Stop Recording | `Ctrl + Shift + S` |
+| Full Screen Screenshot | `Ctrl + Shift + 4` |
+| Area Screenshot | `Ctrl + Shift + 5` |
 
-สามารถปรับแต่งคีย์ลัดทั้งหมดได้ที่เมนู **ตั้งค่า → คีย์ลัด**
+All shortcuts can be customized in **Settings → Hotkeys**.
 
 ---
 
-## 7. โครงสร้างโปรเจกต์
+## 7. Project Structure
 
 ```text
 9AStudio Capture/
@@ -218,6 +220,7 @@ Image Annotation Editor ในตัวแบบ Scene Graph (รักษาภ
 │       ├── pages/                  # Home, Recording, Screenshot, Tutorial, Library, Settings
 │       └── store/app.ts            # Zustand application store
 ├── scripts/                        # Build scripts, icon generator & automated test suites
+├── assets/                         # Repository banner & media assets
 ├── build/                          # App icon (.ico / .png) & license.txt
 ├── electron-builder.json           # NSIS + Portable Windows build config
 ├── vite.config.mts                 # Multi-entry Vite config
@@ -226,53 +229,53 @@ Image Annotation Editor ในตัวแบบ Scene Graph (รักษาภ
 
 ---
 
-## 8. คำสั่งสำหรับนักพัฒนาและการ Build
+## 8. Development & Build Commands
 
-> **ความต้องการระบบสำหรับ Build:** Node.js 20+, Windows 10/11 (x64)
+> **Prerequisites:** Node.js 20+, Windows 10/11 (x64)
 
 ```bash
-# 1. ติดตั้ง Dependencies
+# 1. Install dependencies
 npm install
 npm approve-scripts esbuild ffmpeg-static uiohook-napi electron-winstaller
 npm rebuild esbuild ffmpeg-static uiohook-napi
 
-# 2. ตรวจสอบ TypeScript และ Build โปรเจกต์
+# 2. Typecheck & build
 npm run typecheck
 npm run build
 
-# 3. เปิดใช้งานในโหมดพัฒนา
+# 3. Start in development
 npm start
 
-# 4. รันชุดทดสอบอัตโนมัติ (ทดสอบการทำงานจริงผ่าน Electron + FFmpeg)
-npm run test:smoke          # ตรวจจอภาพ, FFmpeg, Hardware Encoders, uiohook
-npm run test:integration    # ทดสอบบันทึกผ่าน IPC จริง + เวลาบน Floating Bar + FFmpeg decode
-npm run test:screenshot     # ทดสอบจับภาพ PNG/JPG/WebP, Clipboard และ Screenshot Editor UI
-npm run test:features       # ทดสอบ Countdown, กรอบ Area Frame, MKV+HEVC, Window mode และ Auto-hide
+# 4. Run automated verification suites (real Electron + FFmpeg)
+npm run test:smoke          # Displays, FFmpeg, hardware encoders, uiohook
+npm run test:integration    # IPC recording, Floating Bar timer, FFmpeg frame decode
+npm run test:screenshot     # PNG/JPG/WebP capture, clipboard, Screenshot Editor UI
+npm run test:features       # Countdown overlay, Area frame, MKV+HEVC, Window aspect, Auto-hide
 
-# 5. สร้างไฟล์ติดตั้ง Windows (.exe)
-npm run dist                # สร้างทั้ง NSIS Installer และ Portable .exe ใน release/
-npm run dist:portable       # สร้างเฉพาะ Portable .exe
+# 5. Package Windows executables
+npm run dist                # Build NSIS installer & Portable .exe in release/
+npm run dist:portable       # Build Portable .exe only
 ```
 
 ---
 
-## 9. ผลการทดสอบจริง
+## 9. Verified Test Results
 
-ทดสอบบน Windows 11 (x64) ความละเอียด `2560×1080`:
+Tested on Windows 11 (x64) at `2560×1080`:
 
-- **`npm run test:smoke`**: ผ่าน — ตรวจจับ `h264_nvenc`, `hevc_nvenc`, `libx264`, `libx265`, FFmpeg `6.1.1` และ `uiohook-napi`
-- **`npm run test:integration`**: **10/10 checks passed** — บันทึกวิดีโอผ่าน IPC จริง, ยืนยันตัวนับเวลาบน Floating Bar (`00:04`), ถอดเฟรม `.mp4` (`1706×720`) ด้วย FFmpeg ผ่าน
-- **`npm run test:screenshot`**: **15/15 checks passed** — จับภาพเต็มจอ `2560×1080`, Area crop `400×300`, บันทึก JPG, บันทึก **WebP จริง** (`Video: webp`), คัดลอกคลิปบอร์ด, เปิด Screenshot Editor ที่ขนาดหน้าต่าง `1100×720` (ปุ่มบันทึกไม่ถูกบัง) และพิมพ์ข้อความลงภาพได้จริง
-- **`npm run test:features`**: **12/12 checks passed** — ย่อหน้าต่าง + นับถอยหลังลอยตัว (`3 → 2 → 1`) + ยกเลิกได้, แสดง/ปิดกรอบพื้นที่รอบนอก (`648×488`) ขณะอัด Area `640×480` แบบ MKV + `hevc_nvenc`, บันทึก Window `800×600` ได้ความละเอียดจริง `784×560` (ไม่บีบสัดส่วน) และซ่อน/คืนหน้าต่างหลักอัตโนมัติขณะเรียก `selectArea()`
+- **`npm run test:smoke`**: Passed — verified `h264_nvenc`, `hevc_nvenc`, `libx264`, `libx265`, FFmpeg `6.1.1`, and `uiohook-napi`.
+- **`npm run test:integration`**: **10/10 checks passed** — full IPC recording, live Floating Bar timer (`00:04`), and FFmpeg frame decode (`1706×720` H.264 MP4).
+- **`npm run test:screenshot`**: **15/15 checks passed** — full screen `2560×1080`, area crop `400×300`, JPG & real **WebP** output (`Video: webp`), clipboard copy, Screenshot Editor visibility at `1100×720`, and text annotation commit.
+- **`npm run test:features`**: **12/12 checks passed** — auto-minimize + floating countdown (`3 → 2 → 1`) + cancel, outer recording area frame (`648×488`) lifecycle, Area `640×480` MKV + `hevc_nvenc`, Window `800×600` native aspect (`784×560`), and `selectArea()` window auto-hide/restore.
 
 ---
 
-## 10. ความเป็นส่วนตัวและข้อมูลในเครื่อง
+## 10. Privacy & Local Storage
 
-- **Local Processing Only** — วิดีโอ เสียง และภาพหน้าจอทั้งหมดประมวลผลภายในเครื่องเท่านั้น
-- **No Cloud / No Telemetry** — ไม่มีการส่งข้อมูลหรือสถิติออกนอกเครื่อง
-- **Auto Cleanup ปิดเป็นค่าเริ่มต้น** — จะลบไฟล์เก่าเฉพาะเมื่อผู้ใช้เปิดใช้งานเองในหน้าตั้งค่า
+- **Local Processing Only** — All captures, audio mixes, and edits stay strictly on your PC.
+- **No Cloud / No Telemetry** — Zero external analytics or background uploads.
+- **Auto Cleanup Off by Default** — Old files are only removed if explicitly enabled in Settings.
 
-ตำแหน่งเก็บข้อมูลภายในเครื่อง:
-- การตั้งค่าและฐานข้อมูล: `%APPDATA%\9astudio-capture\` (`settings.json`, `library.sqlite`, `thumbnails/`)
-- ไฟล์วิดีโอและภาพหน้าจอ: `Videos\9AStudio Capture` (เปลี่ยนได้ใน **ตั้งค่า → พื้นที่จัดเก็บ**)
+Local storage paths:
+- Configuration & library database: `%APPDATA%\9astudio-capture\` (`settings.json`, `library.sqlite`, `thumbnails/`)
+- Media output folder: `Videos\9AStudio Capture` (configurable in **Settings → Storage**)
